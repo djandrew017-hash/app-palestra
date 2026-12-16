@@ -135,5 +135,25 @@ describe('dati demo e backup', () => {
     expect(await db.sets.count()).toBe(before);
     const csv = await (await repo.backup.exportCsv()).text();
     expect(csv.split('\r\n').length).toBe(before + 1);
+    expect(await repo.backup.lastBackupAt()).toBeTypeOf('number');
+  });
+
+  it('unisce un backup senza duplicare', async () => {
+    await repo.demo.load();
+    const blob = await repo.backup.exportJson();
+    const before = await db.sets.count();
+    await repo.backup.importJson(blob, 'merge');
+    expect(await db.sets.count()).toBe(before);
+  });
+
+  it('rifiuta file non validi', async () => {
+    await expect(repo.backup.importJson(new Blob(['{"x":1}']), 'replace')).rejects.toThrow('non valido');
+  });
+
+  it('cancella tutto e ricarica la libreria', async () => {
+    await repo.demo.load();
+    await repo.backup.resetAll();
+    expect(await db.sessions.count()).toBe(0);
+    expect(await db.exercises.count()).toBe(SEED_EXERCISES.length);
   });
 });

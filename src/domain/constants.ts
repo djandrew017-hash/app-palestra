@@ -81,3 +81,10 @@ export const DEFAULT_SETTINGS: Settings = {
   weekStartsOn: 1,
   updatedAt: 0,
 };
+
+export const RECORD_LABELS: Record<import('./types').RecordType, string> = {
+  max_weight: 'Peso massimo',
+  max_e1rm: 'Massimale stimato',
+  max_session_volume: 'Volume in una sessione',
+  max_reps_at_weight: 'Ripetizioni a',
+};

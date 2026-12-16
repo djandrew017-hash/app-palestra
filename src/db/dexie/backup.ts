@@ -2,6 +2,7 @@ import type { Exercise, Session, SetEntry } from '@/domain/types';
 import { SET_TYPE_LABELS } from '@/domain/constants';
 import type { BackupService, ImportReport } from '../repositories';
 import { SCHEMA_VERSION, TABLES, type PalestraDB, type TableName } from '../schema';
+import { ensureSeed } from '../seed';
 
 export interface BackupFile {
   app: 'palestra';
@@ -20,6 +21,7 @@ export function createBackupService(db: PalestraDB): BackupService {
   return {
     async exportJson() {
       const tables: BackupFile['tables'] = {};
+      await db.meta.put({ key: 'lastBackupAt', value: Date.now() });
       await db.transaction(
         'r',
         TABLES.map((t) => db.table(t)),
@@ -33,7 +35,6 @@ export function createBackupService(db: PalestraDB): BackupService {
         exportedAt: new Date().toISOString(),
         tables,
       };
-      await db.meta.put({ key: 'lastBackupAt', value: Date.now() });
       return new Blob([JSON.stringify(file)], { type: 'application/json' });
     },
 
@@ -121,6 +122,22 @@ export function createBackupService(db: PalestraDB): BackupService {
       // separatore ";" e BOM: Excel in italiano lo apre correttamente
       const text = '﻿' + [header, ...rows].map((r) => r.map(csvCell).join(';')).join('\r\n');
       return new Blob([text], { type: 'text/csv;charset=utf-8' });
+    },
+
+    async lastBackupAt() {
+      const v = (await db.meta.get('lastBackupAt'))?.value;
+      return typeof v === 'number' ? v : undefined;
+    },
+
+    async resetAll() {
+      await db.transaction(
+        'rw',
+        TABLES.map((t) => db.table(t)),
+        async () => {
+          for (const t of TABLES) await db.table(t).clear();
+        },
+      );
+      await ensureSeed(db);
     },
   };
 }

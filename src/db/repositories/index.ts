@@ -126,6 +126,9 @@ export interface BackupService {
   importJson(file: Blob, mode: 'replace' | 'merge'): Promise<ImportReport>;
   /** Una riga per serie completata */
   exportCsv(): Promise<Blob>;
+  lastBackupAt(): Promise<number | undefined>;
+  /** Cancella tutti i dati e ricarica la libreria esercizi */
+  resetAll(): Promise<void>;
 }
 
 export interface DemoService {

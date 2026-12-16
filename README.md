@@ -14,7 +14,7 @@ npm test             # test Vitest
 ```
 
 Per provarla sul telefono serve HTTPS (service worker, installazione, Wake Lock): usa la
-versione pubblicata da GitHub Pages (vedi sotto) oppure un tunnel HTTPS verso `npm run preview`.
+versione pubblicata su https://djandrew017-hash.github.io/app-palestra/ oppure un tunnel HTTPS verso `npm run preview`.
 
 Al primo avvio vai in **Profilo → Carica dati di esempio** per avere schede, un programma
 Push/Pull/Legs e circa 8 settimane di storico finto. Si rimuovono con un tocco.
@@ -53,8 +53,8 @@ interfacce in `db/repositories`, mai Dexie direttamente.
 ## Fasi
 
 1. ✅ Setup, PWA, schema database, dati di esempio
-2. Libreria esercizi e schede
-3. Modalità sessione live
-4. Storico
-5. Statistiche e record
-6. Impostazioni, backup, rifinitura UI
+2. ✅ Libreria esercizi, schede (superserie/circuiti, drag & drop), programmi a rotazione
+3. ✅ Sessione live: ultimi valori, timer di recupero, dischi, progressione, riepilogo
+4. ✅ Storico: lista, calendario, sessioni modificabili, storico per esercizio
+5. ✅ Statistiche: 1RM, peso massimo, volume, record, serie per muscolo, heatmap, misure corporee
+6. ✅ Impostazioni complete, backup JSON (esporta/importa), CSV, cancellazione dati
