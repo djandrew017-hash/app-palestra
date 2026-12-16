@@ -1,4 +1,4 @@
-import { createBrowserRouter, Outlet } from 'react-router-dom';
+import { createBrowserRouter, createMemoryRouter, Outlet, type RouteObject } from 'react-router-dom';
 import { HomePage } from '@/features/home/HomePage';
 import { WorkoutsPage } from '@/features/workouts/WorkoutsPage';
 import { HistoryPage } from '@/features/history/HistoryPage';
@@ -20,19 +20,21 @@ function TabsLayout() {
   );
 }
 
-export const router = createBrowserRouter(
-  [
-    {
-      element: <TabsLayout />,
-      children: [
-        { path: '/', element: <HomePage /> },
-        { path: '/allenamenti', element: <WorkoutsPage /> },
-        { path: '/storico', element: <HistoryPage /> },
-        { path: '/statistiche', element: <StatsPage /> },
-        { path: '/profilo', element: <SettingsPage /> },
-      ],
-    },
-    { path: '/sessione', element: <SessionPage /> },
-  ],
-  { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' },
-);
+const routes: RouteObject[] = [
+  {
+    element: <TabsLayout />,
+    children: [
+      { path: '/', element: <HomePage /> },
+      { path: '/allenamenti', element: <WorkoutsPage /> },
+      { path: '/storico', element: <HistoryPage /> },
+      { path: '/statistiche', element: <StatsPage /> },
+      { path: '/profilo', element: <SettingsPage /> },
+    ],
+  },
+  { path: '/sessione', element: <SessionPage /> },
+];
+
+// nell'anteprima l'indirizzo della pagina non è nostro: le rotte vivono in memoria
+export const router = __PREVIEW__
+  ? createMemoryRouter(routes)
+  : createBrowserRouter(routes, { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' });

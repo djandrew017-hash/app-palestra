@@ -7,12 +7,14 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 // BASE_PATH permette di pubblicare l'app in una sottocartella (es. GitHub Pages: /app-palestra/)
 const base = process.env.BASE_PATH ?? '/';
+// PREVIEW=1: build per l'anteprima dentro un riquadro (niente service worker, percorsi relativi)
+const preview = process.env.PREVIEW === '1';
 
 import pkg from './package.json' with { type: 'json' };
 
 export default defineConfig({
-  base,
-  define: { __APP_VERSION__: JSON.stringify(pkg.version) },
+  base: preview ? './' : base,
+  define: { __APP_VERSION__: JSON.stringify(pkg.version), __PREVIEW__: JSON.stringify(preview) },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
@@ -20,6 +22,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
+      disable: preview,
       registerType: 'prompt',
       injectRegister: false,
       includeAssets: ['favicon.svg', 'apple-touch-icon-180x180.png'],

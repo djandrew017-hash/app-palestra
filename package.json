@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "icons": "pwa-assets-generator",
-    "format": "prettier --write src"
+    "format": "prettier --write src",
+    "build:anteprima": "PREVIEW=1 vite build --outDir dist-anteprima"
   },
   "dependencies": {
     "date-fns": "^4.4.0",

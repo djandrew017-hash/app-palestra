@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useNavigate } from 'react-router-dom';
 import { ChevronDown, Square, X } from 'lucide-react';
@@ -27,6 +28,8 @@ export function SessionPage() {
     return { sets: full?.sets ?? [], exercises };
   }, [repos, session]);
   const now = useNow(1000, !!session);
+  // conferma in due tocchi (confirm() nativo è bloccato in alcune viste)
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
   useWakeLock(!!session && settings.keepScreenOn);
 
   if (session === null) {
@@ -88,13 +91,14 @@ export function SessionPage() {
             variant="danger"
             size="lg"
             icon={<X size={22} />}
+            onBlur={() => setConfirmDiscard(false)}
             onClick={async () => {
-              if (!confirm('Annullare la sessione? Le serie registrate verranno perse.')) return;
+              if (!confirmDiscard) return setConfirmDiscard(true);
               await repos.sessions.discard(session.id);
               navigate('/');
             }}
           >
-            Annulla
+            {confirmDiscard ? 'Conferma' : 'Annulla'}
           </Button>
           <Button
             size="lg"
