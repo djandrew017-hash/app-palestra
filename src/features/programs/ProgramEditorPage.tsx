@@ -5,7 +5,7 @@ import { DetailPage } from '@/components/BackHeader';
 import { Button } from '@/components/Button';
 import { Card, SectionTitle } from '@/components/Card';
 import { ConfirmButton } from '@/components/ConfirmButton';
-import { TextField, Toggle } from '@/components/Field';
+import { TextArea, TextField, Toggle } from '@/components/Field';
 import { IconButton } from '@/components/IconButton';
 import { NumberStepper } from '@/components/NumberStepper';
 import { Sheet } from '@/components/Sheet';
@@ -57,6 +57,12 @@ export function ProgramEditorPage() {
     <DetailPage title={program.name || 'Programma'} fallback="/allenamenti">
       <div className="space-y-3">
         <TextField label="Nome" value={program.name} onChange={(e) => update({ name: e.target.value })} />
+        <TextArea
+          label="Note"
+          rows={3}
+          value={program.notes ?? ''}
+          onChange={(e) => update({ notes: e.target.value || undefined })}
+        />
         <Card className="space-y-2">
           <Toggle
             label="Programma attivo"

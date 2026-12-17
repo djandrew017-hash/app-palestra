@@ -64,6 +64,16 @@ export function createBackupService(db: PalestraDB): BackupService {
                 return !cur || (r.updatedAt ?? 0) >= (cur.updatedAt ?? 0);
               });
               await table.bulkPut(toPut);
+              // al massimo un programma attivo: se ne arriva uno attivo, disattiva gli altri
+              if (t === 'programs') {
+                const imported = toPut as Array<{ id: string; isActive?: boolean }>;
+                const activeId = imported.find((p) => p.isActive)?.id;
+                if (activeId) {
+                  await db.programs
+                    .filter((p) => p.isActive && p.id !== activeId)
+                    .modify({ isActive: false, updatedAt: Date.now() });
+                }
+              }
             }
             counts[t] = rows.length;
           }

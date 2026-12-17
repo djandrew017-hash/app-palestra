@@ -1,0 +1,538 @@
+{
+  "app": "palestra",
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-17T08:00:00.000Z",
+  "tables": {
+    "exercises": [
+      {
+        "id": "55771a11-36b0-4905-87cd-750d8d3fc0ad",
+        "name": "Chin tuck",
+        "primaryMuscle": "trapezi",
+        "secondaryMuscles": [],
+        "equipment": "corpo_libero",
+        "trackingType": "reps",
+        "notes": "Collo. Mento indietro, tieni 2 s.",
+        "searchName": "chin tuck",
+        "isCustom": true,
+        "archived": false,
+        "createdAt": 1797494400000,
+        "updatedAt": 1797494400000
+      },
+      {
+        "id": "40f384ce-6f9c-42b2-8d54-6c793f5cd0c6",
+        "name": "Estensione toracica su panca",
+        "primaryMuscle": "trapezi",
+        "secondaryMuscles": [
+          "lombari"
+        ],
+        "equipment": "corpo_libero",
+        "trackingType": "reps",
+        "notes": "Schiena alta, mobilità.",
+        "searchName": "estensione toracica su panca",
+        "isCustom": true,
+        "archived": false,
+        "createdAt": 1797494400000,
+        "updatedAt": 1797494400000
+      },
+      {
+        "id": "66b217e3-0953-479a-a9a9-abb8e986e737",
+        "name": "Row machine presa larga",
+        "primaryMuscle": "trapezi",
+        "secondaryMuscles": [
+          "spalle_posteriori",
+          "dorsali",
+          "bicipiti"
+        ],
+        "equipment": "macchina",
+        "trackingType": "weight_reps",
+        "notes": "Focus parte alta della schiena e deltoidi posteriori. Gomiti alti.",
+        "searchName": "row machine presa larga",
+        "isCustom": true,
+        "archived": false,
+        "createdAt": 1797494400000,
+        "updatedAt": 1797494400000
+      },
+      {
+        "id": "dd3ff035-eb97-4107-a347-ed1b977e25dc",
+        "name": "Pushdown a un braccio al cavo presa inversa",
+        "primaryMuscle": "tricipiti",
+        "secondaryMuscles": [],
+        "equipment": "cavi",
+        "trackingType": "weight_reps",
+        "searchName": "pushdown a un braccio al cavo presa inversa",
+        "isCustom": true,
+        "archived": false,
+        "createdAt": 1797494400000,
+        "updatedAt": 1797494400000
+      },
+      {
+        "id": "5577087a-bb49-41cc-947f-42c101f2e1ac",
+        "name": "Camminata in salita su tapis",
+        "primaryMuscle": "quadricipiti",
+        "secondaryMuscles": [
+          "glutei",
+          "polpacci"
+        ],
+        "equipment": "macchina",
+        "trackingType": "distance_time",
+        "notes": "10-20 min dopo Legs o Upper, ritmo a cui riesci a parlare.",
+        "searchName": "camminata in salita su tapis",
+        "isCustom": true,
+        "archived": false,
+        "createdAt": 1797494400000,
+        "updatedAt": 1797494400000
+      }
+    ],
+    "templates": [
+      {
+        "id": "2a45ddc7-d308-4ca6-a7a5-3e72ccdc396f",
+        "name": "Push",
+        "notes": "Petto, spalle, tricipiti. Prime 2 settimane tutto a RPE 7.",
+        "archived": false,
+        "sortOrder": -100,
+        "groups": [],
+        "exercises": [
+          {
+            "id": "push-01",
+            "exerciseId": "55771a11-36b0-4905-87cd-750d8d3fc0ad",
+            "warmupSets": 0,
+            "targetSets": 2,
+            "restSec": 30,
+            "repMin": 10,
+            "repMax": 10,
+            "notes": "Riscaldamento postura: mento indietro, tieni 2 s"
+          },
+          {
+            "id": "push-02",
+            "exerciseId": "40f384ce-6f9c-42b2-8d54-6c793f5cd0c6",
+            "warmupSets": 0,
+            "targetSets": 2,
+            "restSec": 30,
+            "repMin": 10,
+            "repMax": 10,
+            "notes": "Riscaldamento postura"
+          },
+          {
+            "id": "push-03",
+            "exerciseId": "seed:reverse-pec-deck",
+            "warmupSets": 0,
+            "targetSets": 1,
+            "restSec": 30,
+            "repMin": 15,
+            "repMax": 15,
+            "notes": "Riscaldamento postura, peso leggerissimo"
+          },
+          {
+            "id": "push-04",
+            "exerciseId": "seed:panca-piana",
+            "warmupSets": 2,
+            "targetSets": 4,
+            "restSec": 180,
+            "repMin": 5,
+            "repMax": 8,
+            "targetRpe": 8,
+            "notes": "Partenza 40 kg"
+          },
+          {
+            "id": "push-05",
+            "exerciseId": "seed:panca-inclinata-manubri",
+            "warmupSets": 1,
+            "targetSets": 3,
+            "restSec": 150,
+            "repMin": 6,
+            "repMax": 10,
+            "targetRpe": 8
+          },
+          {
+            "id": "push-06",
+            "exerciseId": "seed:lento-avanti-manubri",
+            "warmupSets": 1,
+            "targetSets": 3,
+            "restSec": 150,
+            "repMin": 6,
+            "repMax": 10,
+            "targetRpe": 8,
+            "notes": "Seduto. Schienale, sguardo avanti, non alzare il mento"
+          },
+          {
+            "id": "push-07",
+            "exerciseId": "seed:pectoral-machine",
+            "warmupSets": 0,
+            "targetSets": 3,
+            "restSec": 75,
+            "repMin": 10,
+            "repMax": 12,
+            "targetRpe": 9
+          },
+          {
+            "id": "push-08",
+            "exerciseId": "seed:alzate-laterali",
+            "warmupSets": 0,
+            "targetSets": 3,
+            "restSec": 75,
+            "repMin": 10,
+            "repMax": 15,
+            "targetRpe": 9
+          },
+          {
+            "id": "push-09",
+            "exerciseId": "seed:pushdown-corda",
+            "warmupSets": 0,
+            "targetSets": 3,
+            "restSec": 75,
+            "repMin": 8,
+            "repMax": 12,
+            "targetRpe": 9
+          },
+          {
+            "id": "push-10",
+            "exerciseId": "dd3ff035-eb97-4107-a347-ed1b977e25dc",
+            "warmupSets": 0,
+            "targetSets": 2,
+            "restSec": 60,
+            "repMin": 10,
+            "repMax": 12,
+            "targetRpe": 9
+          }
+        ],
+        "createdAt": 1797494400000,
+        "updatedAt": 1797494400000
+      },
+      {
+        "id": "32972c60-a0e0-4cb6-b2ec-92b013b0bb4f",
+        "name": "Pull",
+        "notes": "Schiena, bicipiti, postura.",
+        "archived": false,
+        "sortOrder": -99,
+        "groups": [],
+        "exercises": [
+          {
+            "id": "pull-01",
+            "exerciseId": "55771a11-36b0-4905-87cd-750d8d3fc0ad",
+            "warmupSets": 0,
+            "targetSets": 2,
+            "restSec": 30,
+            "repMin": 10,
+            "repMax": 10,
+            "notes": "Riscaldamento postura"
+          },
+          {
+            "id": "pull-02",
+            "exerciseId": "40f384ce-6f9c-42b2-8d54-6c793f5cd0c6",
+            "warmupSets": 0,
+            "targetSets": 2,
+            "restSec": 30,
+            "repMin": 10,
+            "repMax": 10,
+            "notes": "Riscaldamento postura"
+          },
+          {
+            "id": "pull-03",
+            "exerciseId": "seed:reverse-pec-deck",
+            "warmupSets": 0,
+            "targetSets": 1,
+            "restSec": 30,
+            "repMin": 15,
+            "repMax": 15,
+            "notes": "Riscaldamento postura, peso leggerissimo"
+          },
+          {
+            "id": "pull-04",
+            "exerciseId": "seed:trazioni",
+            "warmupSets": 0,
+            "targetSets": 3,
+            "restSec": 180,
+            "repMin": 4,
+            "repMax": 8,
+            "targetRpe": 8,
+            "notes": "A 3x8 pulite aggiungi zavorra (il peso = carico aggiunto)"
+          },
+          {
+            "id": "pull-05",
+            "exerciseId": "seed:lat-machine-stretta",
+            "warmupSets": 1,
+            "targetSets": 3,
+            "restSec": 120,
+            "repMin": 8,
+            "repMax": 10,
+            "targetRpe": 8,
+            "notes": "Presa neutra. Partenza 45 kg"
+          },
+          {
+            "id": "pull-06",
+            "exerciseId": "seed:row-machine",
+            "warmupSets": 1,
+            "targetSets": 3,
+            "restSec": 150,
+            "repMin": 6,
+            "repMax": 10,
+            "targetRpe": 8,
+            "notes": "Petto appoggiato, gomiti indietro, scapole strette"
+          },
+          {
+            "id": "pull-07",
+            "exerciseId": "seed:reverse-pec-deck",
+            "warmupSets": 0,
+            "targetSets": 4,
+            "restSec": 60,
+            "repMin": 10,
+            "repMax": 15,
+            "targetRpe": 9,
+            "notes": "Fondamentale per la postura"
+          },
+          {
+            "id": "pull-08",
+            "exerciseId": "seed:curl-bilanciere-ez",
+            "warmupSets": 0,
+            "targetSets": 3,
+            "restSec": 90,
+            "repMin": 6,
+            "repMax": 10,
+            "targetRpe": 8
+          },
+          {
+            "id": "pull-09",
+            "exerciseId": "seed:curl-martello",
+            "warmupSets": 0,
+            "targetSets": 2,
+            "restSec": 75,
+            "repMin": 8,
+            "repMax": 12,
+            "targetRpe": 9
+          }
+        ],
+        "createdAt": 1797494400000,
+        "updatedAt": 1797494400000
+      },
+      {
+        "id": "c6621974-2cc6-4345-b5fc-e952cb649f6f",
+        "name": "Legs",
+        "notes": "Gambe e addome. Squat: prime 2 settimane solo tecnica, parti dal bilanciere vuoto.",
+        "archived": false,
+        "sortOrder": -98,
+        "groups": [],
+        "exercises": [
+          {
+            "id": "legs-01",
+            "exerciseId": "seed:squat",
+            "warmupSets": 2,
+            "targetSets": 4,
+            "restSec": 180,
+            "repMin": 5,
+            "repMax": 8,
+            "targetRpe": 8,
+            "notes": "Piedi poco più larghi delle spalle, punte leggermente in fuori, schiena dritta"
+          },
+          {
+            "id": "legs-02",
+            "exerciseId": "seed:leg-press",
+            "warmupSets": 1,
+            "targetSets": 3,
+            "restSec": 120,
+            "repMin": 8,
+            "repMax": 12,
+            "targetRpe": 8,
+            "notes": "Partenza 90 kg"
+          },
+          {
+            "id": "legs-03",
+            "exerciseId": "seed:leg-curl-seduto",
+            "warmupSets": 1,
+            "targetSets": 4,
+            "restSec": 90,
+            "repMin": 8,
+            "repMax": 12,
+            "targetRpe": 8
+          },
+          {
+            "id": "legs-04",
+            "exerciseId": "seed:leg-extension",
+            "warmupSets": 0,
+            "targetSets": 3,
+            "restSec": 75,
+            "repMin": 10,
+            "repMax": 12,
+            "targetRpe": 9
+          },
+          {
+            "id": "legs-05",
+            "exerciseId": "seed:calf-in-piedi",
+            "warmupSets": 0,
+            "targetSets": 3,
+            "restSec": 60,
+            "repMin": 10,
+            "repMax": 15,
+            "targetRpe": 9,
+            "notes": "Alla pressa o in piedi"
+          },
+          {
+            "id": "legs-06",
+            "exerciseId": "seed:crunch-cavo",
+            "warmupSets": 0,
+            "targetSets": 3,
+            "restSec": 60,
+            "repMin": 10,
+            "repMax": 15,
+            "targetRpe": 9
+          },
+          {
+            "id": "legs-07",
+            "exerciseId": "seed:plank",
+            "warmupSets": 0,
+            "targetSets": 2,
+            "restSec": 60,
+            "notes": "Al massimo"
+          }
+        ],
+        "createdAt": 1797494400000,
+        "updatedAt": 1797494400000
+      },
+      {
+        "id": "9b3e6f2a-4c1d-4e8b-a7f5-2d6c8e1b0a93",
+        "name": "Upper",
+        "notes": "Parte alta completa, focus spalle e braccia.",
+        "archived": false,
+        "sortOrder": -97,
+        "groups": [],
+        "exercises": [
+          {
+            "id": "upper-01",
+            "exerciseId": "55771a11-36b0-4905-87cd-750d8d3fc0ad",
+            "warmupSets": 0,
+            "targetSets": 2,
+            "restSec": 30,
+            "repMin": 10,
+            "repMax": 10,
+            "notes": "Riscaldamento postura"
+          },
+          {
+            "id": "upper-02",
+            "exerciseId": "40f384ce-6f9c-42b2-8d54-6c793f5cd0c6",
+            "warmupSets": 0,
+            "targetSets": 2,
+            "restSec": 30,
+            "repMin": 10,
+            "repMax": 10,
+            "notes": "Riscaldamento postura"
+          },
+          {
+            "id": "upper-03",
+            "exerciseId": "seed:reverse-pec-deck",
+            "warmupSets": 0,
+            "targetSets": 1,
+            "restSec": 30,
+            "repMin": 15,
+            "repMax": 15,
+            "notes": "Riscaldamento postura, peso leggerissimo"
+          },
+          {
+            "id": "upper-04",
+            "exerciseId": "seed:panca-piana-manubri",
+            "warmupSets": 2,
+            "targetSets": 3,
+            "restSec": 150,
+            "repMin": 6,
+            "repMax": 10,
+            "targetRpe": 8
+          },
+          {
+            "id": "upper-05",
+            "exerciseId": "seed:lat-machine",
+            "warmupSets": 1,
+            "targetSets": 3,
+            "restSec": 150,
+            "repMin": 6,
+            "repMax": 10,
+            "targetRpe": 8,
+            "notes": "Presa larga"
+          },
+          {
+            "id": "upper-06",
+            "exerciseId": "seed:shoulder-press-macchina",
+            "warmupSets": 1,
+            "targetSets": 3,
+            "restSec": 120,
+            "repMin": 6,
+            "repMax": 10,
+            "targetRpe": 8
+          },
+          {
+            "id": "upper-07",
+            "exerciseId": "66b217e3-0953-479a-a9a9-abb8e986e737",
+            "warmupSets": 0,
+            "targetSets": 3,
+            "restSec": 120,
+            "repMin": 8,
+            "repMax": 12,
+            "targetRpe": 8,
+            "notes": "Gomiti alti"
+          },
+          {
+            "id": "upper-08",
+            "exerciseId": "seed:alzate-laterali-cavo",
+            "warmupSets": 0,
+            "targetSets": 3,
+            "restSec": 60,
+            "repMin": 12,
+            "repMax": 15,
+            "targetRpe": 9
+          },
+          {
+            "id": "upper-09",
+            "exerciseId": "seed:curl-panca-inclinata",
+            "warmupSets": 0,
+            "targetSets": 3,
+            "restSec": 75,
+            "repMin": 8,
+            "repMax": 12,
+            "targetRpe": 9
+          },
+          {
+            "id": "upper-10",
+            "exerciseId": "seed:dip-macchina",
+            "warmupSets": 0,
+            "targetSets": 3,
+            "restSec": 90,
+            "repMin": 6,
+            "repMax": 10,
+            "targetRpe": 8,
+            "notes": "Se fa male ai gomiti → panca piana presa stretta"
+          }
+        ],
+        "createdAt": 1797494400000,
+        "updatedAt": 1797494400000
+      }
+    ],
+    "programs": [
+      {
+        "id": "e4a7c2d1-8f3b-4a6e-9c5d-1b2f3e4a5c6d",
+        "name": "Push Pull Legs Upper",
+        "notes": "Non più di 2 giorni di fila. Dopo una nottata con meno di 6 ore di sonno: salta o togli 1 serie per esercizio a carichi invariati. Scarico ogni 6-8 settimane o se i carichi si bloccano 2 sessioni di fila: metà serie, stessi pesi.",
+        "archived": false,
+        "isActive": true,
+        "slots": [
+          {
+            "kind": "workout",
+            "templateId": "2a45ddc7-d308-4ca6-a7a5-3e72ccdc396f"
+          },
+          {
+            "kind": "workout",
+            "templateId": "32972c60-a0e0-4cb6-b2ec-92b013b0bb4f"
+          },
+          {
+            "kind": "workout",
+            "templateId": "c6621974-2cc6-4345-b5fc-e952cb649f6f"
+          },
+          {
+            "kind": "workout",
+            "templateId": "9b3e6f2a-4c1d-4e8b-a7f5-2d6c8e1b0a93"
+          }
+        ],
+        "nextSlotIndex": 1,
+        "startedAt": 1797494400000,
+        "createdAt": 1797494400000,
+        "updatedAt": 1797494400000
+      }
+    ]
+  }
+}

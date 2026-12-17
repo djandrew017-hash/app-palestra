@@ -106,6 +106,7 @@ export interface Program extends BaseEntity {
   nextSlotIndex: number;
   durationWeeks?: number;
   startedAt?: number;
+  notes?: string;
 }
 
 // ---------------------------------------------------------------- Sessions
